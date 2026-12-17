@@ -1,5 +1,3 @@
-export { approveGovernorDecision } from './actions/approveGovernorDecision.js';
-export { createReferral } from './actions/createReferral.js';
-export { identifyAccessGap } from './actions/identifyAccessGap.js';
-export { initiateScreening } from './actions/initiateScreening.js';
-export { launchOutreachOperation } from './actions/launchOutreachOperation.js';
+export { confirmTaxonomyScheme } from './actions/confirmTaxonomyScheme.js';
+export { recordCrosswalkEdge } from './actions/recordCrosswalkEdge.js';
+export { registerConceptNode } from './actions/registerConceptNode.js';

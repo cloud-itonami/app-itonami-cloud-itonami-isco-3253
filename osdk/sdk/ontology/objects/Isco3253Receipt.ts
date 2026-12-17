@@ -1,8 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { ResidentScreening } from './ResidentScreening.js';
-import type { OutreachOperation } from './OutreachOperation.js';
+import type { Isco3253SchemeEntry } from './Isco3253SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,34 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace CommunitySite {
+export namespace Isco3253Receipt {
   export type PropertyKeys =
-    | 'active'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'lastRobotVisit'
-    | 'latitude'
-    | 'longitude'
-    | 'siteCode'
-    | 'siteName'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly parentOperation: $SingleLinkAccessor<OutreachOperation>;
-    readonly screeningRecords: ResidentScreening.ObjectSet;
+    readonly schemeEntry: $SingleLinkAccessor<Isco3253SchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'Active'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly active: $PropType['boolean'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -59,12 +58,6 @@ export namespace CommunitySite {
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
-     */
-    readonly entityId: $PropType['string'];
-    /**
-     *   property status: active
-     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -77,33 +70,39 @@ export namespace CommunitySite {
     /**
      *   property status: active
      *
-     *   display name: 'LastRobotVisit'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly lastRobotVisit: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Latitude'
+     *   display name: 'ReceiptId'
      */
-    readonly latitude: $PropType['double'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'Longitude'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly longitude: $PropType['double'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SiteCode'
+     *   display name: 'RootCid'
      */
-    readonly siteCode: $PropType['string'] | undefined;
+    readonly rootCid: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SiteName'
+     *   display name: 'SchemeEntryId'
      */
-    readonly siteName: $PropType['string'] | undefined;
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -116,38 +115,44 @@ export namespace CommunitySite {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<CommunitySite, CommunitySite.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isco3253Receipt, Isco3253Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof CommunitySite.Props = keyof CommunitySite.Props,
-  > = $Osdk.Instance<CommunitySite, OPTIONS, K>;
+    K extends keyof Isco3253Receipt.Props = keyof Isco3253Receipt.Props,
+  > = $Osdk.Instance<Isco3253Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof CommunitySite.Props = keyof CommunitySite.Props,
+    K extends keyof Isco3253Receipt.Props = keyof Isco3253Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface CommunitySite extends $ObjectTypeDefinition {
+export interface Isco3253Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'CommunitySite';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isco3253Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: CommunitySite.ObjectSet;
-    props: CommunitySite.Props;
-    linksType: CommunitySite.Links;
-    strictProps: CommunitySite.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'CommunitySite';
-    description: 'A physical location where outreach and screening activities are conducted by the robot.';
-    displayName: 'Community Site';
+    objectSet: Isco3253Receipt.ObjectSet;
+    props: Isco3253Receipt.Props;
+    linksType: Isco3253Receipt.Links;
+    strictProps: Isco3253Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isco3253Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISCO-3253.';
+    displayName: 'ISCO-3253 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -155,25 +160,24 @@ export interface CommunitySite extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      parentOperation: $ObjectMetadata.Link<OutreachOperation, false>;
-      screeningRecords: $ObjectMetadata.Link<ResidentScreening, true>;
+      schemeEntry: $ObjectMetadata.Link<Isco3253SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'Active'
+       *   display name: 'CanonicalTargetId'
        */
-      active: $PropertyDef<'boolean', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -189,12 +193,6 @@ export interface CommunitySite extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
-       */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -207,33 +205,39 @@ export interface CommunitySite extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'LastRobotVisit'
+       *   display name: 'OntologyVerificationState'
        */
-      lastRobotVisit: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Latitude'
+       *   display name: 'ReceiptId'
        */
-      latitude: $PropertyDef<'double', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Longitude'
+       *   display name: 'RepositoryAnchorId'
        */
-      longitude: $PropertyDef<'double', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SiteCode'
+       *   display name: 'RootCid'
        */
-      siteCode: $PropertyDef<'string', 'nullable', 'single'>;
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SiteName'
+       *   display name: 'SchemeEntryId'
        */
-      siteName: $PropertyDef<'string', 'nullable', 'single'>;
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -246,22 +250,28 @@ export interface CommunitySite extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.CommunitySite';
+    rid: 'ri.Isco3253Receipt';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const CommunitySite = {
+export const Isco3253Receipt = {
   type: 'object',
-  apiName: 'CommunitySite',
+  apiName: 'Isco3253Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.CommunitySite',
+    rid: 'ri.Isco3253Receipt',
   },
-} satisfies CommunitySite & { internalDoNotUseMetadata: { rid: string } } as CommunitySite;
+} satisfies Isco3253Receipt & { internalDoNotUseMetadata: { rid: string } } as Isco3253Receipt;
