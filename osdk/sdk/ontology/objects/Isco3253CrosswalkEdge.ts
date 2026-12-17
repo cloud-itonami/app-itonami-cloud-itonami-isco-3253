@@ -1,8 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { CommunitySite } from './CommunitySite.js';
-import type { GovernorDecision } from './GovernorDecision.js';
+import type { Isco3253ConceptNode } from './Isco3253ConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,27 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace OutreachOperation {
+export namespace Isco3253CrosswalkEdge {
   export type PropertyKeys =
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'governorOversight'
-    | 'operationName'
-    | 'operationTimestamp'
-    | 'robotAssignment'
-    | 'status'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly governingDecision: $SingleLinkAccessor<GovernorDecision>;
-    readonly targetSites: CommunitySite.ObjectSet;
+    readonly sourceConcept: $SingleLinkAccessor<Isco3253ConceptNode>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ConceptNodeId'
+     */
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -46,15 +58,15 @@ export namespace OutreachOperation {
     /**
      *   property status: active
      *
-     *   display name: 'EgressPermitted'
+     *   display name: 'CrosswalkEdgeId'
      */
-    readonly egressPermitted: $PropType['boolean'] | undefined;
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
+     *   display name: 'EgressPermitted'
      */
-    readonly entityId: $PropType['string'];
+    readonly egressPermitted: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -70,33 +82,33 @@ export namespace OutreachOperation {
     /**
      *   property status: active
      *
-     *   display name: 'GovernorOversight'
+     *   display name: 'MappingRelation'
      */
-    readonly governorOversight: $PropType['boolean'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'OperationName'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly operationName: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'OperationTimestamp'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly operationTimestamp: $PropType['timestamp'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RobotAssignment'
+     *   display name: 'TargetConceptCode'
      */
-    readonly robotAssignment: $PropType['string'] | undefined;
+    readonly targetConceptCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Status'
+     *   display name: 'TargetSchemeCode'
      */
-    readonly status: $PropType['string'] | undefined;
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -112,35 +124,35 @@ export namespace OutreachOperation {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<OutreachOperation, OutreachOperation.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isco3253CrosswalkEdge, Isco3253CrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof OutreachOperation.Props = keyof OutreachOperation.Props,
-  > = $Osdk.Instance<OutreachOperation, OPTIONS, K>;
+    K extends keyof Isco3253CrosswalkEdge.Props = keyof Isco3253CrosswalkEdge.Props,
+  > = $Osdk.Instance<Isco3253CrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof OutreachOperation.Props = keyof OutreachOperation.Props,
+    K extends keyof Isco3253CrosswalkEdge.Props = keyof Isco3253CrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface OutreachOperation extends $ObjectTypeDefinition {
+export interface Isco3253CrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'OutreachOperation';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isco3253CrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: OutreachOperation.ObjectSet;
-    props: OutreachOperation.Props;
-    linksType: OutreachOperation.Links;
-    strictProps: OutreachOperation.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'OutreachOperation';
-    description: 'A planned or executed outreach operation combining screening, referral, and follow-up activities at a community site.';
-    displayName: 'Outreach Operation';
+    objectSet: Isco3253CrosswalkEdge.ObjectSet;
+    props: Isco3253CrosswalkEdge.Props;
+    linksType: Isco3253CrosswalkEdge.Links;
+    strictProps: Isco3253CrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Isco3253CrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISCO-3253 concepts to external registries.';
+    displayName: 'ISCO-3253 Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -148,19 +160,30 @@ export interface OutreachOperation extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      governingDecision: $ObjectMetadata.Link<GovernorDecision, false>;
-      targetSites: $ObjectMetadata.Link<CommunitySite, true>;
+      sourceConcept: $ObjectMetadata.Link<Isco3253ConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ConceptNodeId'
+       */
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -170,15 +193,15 @@ export interface OutreachOperation extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EgressPermitted'
+       *   display name: 'CrosswalkEdgeId'
        */
-      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
+       *   display name: 'EgressPermitted'
        */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -194,33 +217,33 @@ export interface OutreachOperation extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'GovernorOversight'
+       *   display name: 'MappingRelation'
        */
-      governorOversight: $PropertyDef<'boolean', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'OperationName'
+       *   display name: 'OntologyVerificationState'
        */
-      operationName: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'OperationTimestamp'
+       *   display name: 'RepositoryAnchorId'
        */
-      operationTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RobotAssignment'
+       *   display name: 'TargetConceptCode'
        */
-      robotAssignment: $PropertyDef<'string', 'nullable', 'single'>;
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Status'
+       *   display name: 'TargetSchemeCode'
        */
-      status: $PropertyDef<'string', 'nullable', 'single'>;
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -234,21 +257,21 @@ export interface OutreachOperation extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.OutreachOperation';
+    rid: 'ri.Isco3253CrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const OutreachOperation = {
+export const Isco3253CrosswalkEdge = {
   type: 'object',
-  apiName: 'OutreachOperation',
+  apiName: 'Isco3253CrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.OutreachOperation',
+    rid: 'ri.Isco3253CrosswalkEdge',
   },
-} satisfies OutreachOperation & { internalDoNotUseMetadata: { rid: string } } as OutreachOperation;
+} satisfies Isco3253CrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Isco3253CrosswalkEdge;
